@@ -6,26 +6,26 @@ This project is implemented as a Streamlit-based interactive system and evaluate
 
 # **Key Features**
 
-1)Personalized Learning Interface
--Adaptive summaries (short / medium / detailed)
--Dynamic quiz difficulty adjustment
--Learner level modeling (Beginner → Intermediate → Advanced)
+1)Personalized Learning Interface:
+- Adaptive summaries (short / medium / detailed)
+- Dynamic quiz difficulty adjustment
+- Learner level modeling (Beginner → Intermediate → Advanced)
 
-2)Learner Modeling
--Interaction frequency
--Stress indicators
--Performance proxy scores
+2)Learner Modeling:
+- Interaction frequency
+- Stress indicators
+- Performance proxy scores
 
-3)Reinforcement Learning
--Phase-5: Rule-based + PPO inference (no training)
--Phase-6: Offline PPO training using synthetic learners
--Safe deployment without online exploration
+3)Reinforcement Learning:
+- Phase-5: Rule-based + PPO inference (no training)
+- Phase-6: Offline PPO training using synthetic learners
+- Safe deployment without online exploration
 
-4)Academic Evaluation Framework
--Baseline vs PPO comparison
--Synthetic learner simulations
--Statistical significance testing
--Reward, stress, confidence, and composite metrics
+4)Academic Evaluation Framework:
+- Baseline vs PPO comparison
+- Synthetic learner simulations
+- Statistical significance testing
+- Reward, stress, confidence, and composite metrics
 
 Other Features:
 - PDF upload (PyPDF2 extraction)
@@ -98,17 +98,17 @@ streamlit run main.py
 
 ## **Experimental Phases**
 
-###Phase-5: Baseline vs RL (Inference-Only)
--Rule-based adaptation
--PPO used only for action selection
--No training or policy updates
--Logs collected from real and synthetic sessions
+###Phase-5: Baseline vs RL (Inference-Only):
+- Rule-based adaptation
+- PPO used only for action selection
+- No training or policy updates
+- Logs collected from real and synthetic sessions
 
-###Phase-6: Offline PPO Training
--Synthetic learners generate trajectories
--PPO trained offline
--No online exploration (academic-safe)
--Trained model reused for inference
+###Phase-6: Offline PPO Training:
+- Synthetic learners generate trajectories
+- PPO trained offline
+- No online exploration (academic-safe)
+- Trained model reused for inference
 
 ## **Evaluation Metrics**
 
@@ -141,17 +141,17 @@ evaluation/figures/
 ```
 
 ## **Why Synthetic Learners?**
--Ethical & academic-safe RL experimentation
--Large-scale training data generation
--No real learner risk
--Controlled stress and learning trajectories
+- Ethical & academic-safe RL experimentation
+- Large-scale training data generation
+- No real learner risk
+- Controlled stress and learning trajectories
 
 ## **Research Contribution**
 This project demonstrates:
--Safe application of PPO in education
--Offline RL for adaptive learning systems
--Transparent evaluation without online policy drift
--Practical hybridization of rule-based + RL systems
+- Safe application of PPO in education
+- Offline RL for adaptive learning systems
+- Transparent evaluation without online policy drift
+- Practical hybridization of rule-based + RL systems
 
 
 ---
