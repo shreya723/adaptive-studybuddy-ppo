@@ -1,0 +1,27 @@
+{"timestamp": "2026-01-30T18:15:05.889251", "state": {"interaction": "low", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-30T18:15:27.940263", "state": {"interaction": "low", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-30T18:18:58.454123", "state": {"interaction": "low", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-30T18:19:08.072077", "state": {"interaction": "low", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-30T18:19:14.921803", "state": {"interaction": "medium", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-30T18:20:03.164617", "state": {"interaction": "medium", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-31T06:18:25.253697", "state": {"interaction": "low", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-31T06:19:09.205539", "state": {"interaction": "low", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-31T06:19:24.379141", "state": {"interaction": "low", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-31T06:55:09.909870", "state": {"interaction": "low", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-31T06:57:15.713749", "state": {"interaction": "medium", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-31T06:57:26.216825", "state": {"interaction": "medium", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-31T06:57:40.374743", "state": {"interaction": "medium", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-31T06:57:46.567145", "state": {"interaction": "medium", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-31T06:58:07.693230", "state": {"interaction": "high", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-31T06:58:24.681306", "state": {"interaction": "high", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-31T06:58:31.041510", "state": {"interaction": "high", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-31T06:58:35.019112", "state": {"interaction": "high", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-31T06:58:46.817137", "state": {"interaction": "high", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-31T06:58:48.984927", "state": {"interaction": "high", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-31T08:44:41.907575", "state": {"interaction": "low", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-31T08:45:51.896447", "state": {"interaction": "low", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-31T08:45:54.278911", "state": {"interaction": "low", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-31T08:46:01.577723", "state": {"interaction": "low", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-01-31T08:46:26.442501", "state": {"interaction": "medium", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled"}
+{"timestamp": "2026-02-01T12:36:46.923212", "state": {"interaction": "low", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled", "mode": "baseline"}
+{"timestamp": "2026-02-01T12:37:19.101981", "state": {"interaction": "low", "stress": "low", "score": "medium", "learning_level": "Beginner"}, "action": null, "reward": null, "note": "RL disabled", "mode": "baseline"}
