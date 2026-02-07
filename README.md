@@ -1,188 +1,159 @@
-# 📘 **Study Buddy — AI-Powered Study Assistant**
+# **Adaptive Study Buddy**
 
-![Streamlit](https://img.shields.io/badge/Framework-Streamlit-red?logo=streamlit)
-![Gemini API](https://img.shields.io/badge/Backend-Gemini%202.5%20Flash-blue?logo=google)
-![Python](https://img.shields.io/badge/Language-Python-yellow?logo=python)
-![IBM SkillsBuild](https://img.shields.io/badge/AICTE%20x%20IBM-SkillsBuild%20Internship-orange?logo=ibm)
-![Status](https://img.shields.io/badge/Status-Deployed-brightgreen)
-![Version](https://img.shields.io/badge/version-1.1.0-purple)
+Adaptive StudyBuddy is a research-oriented intelligent tutoring system that combines rule-based personalization, reinforcement learning (PPO), and learner modeling to dynamically adapt content difficulty, summaries, and learning flow based on user behavior and stress signals.
+This project is implemented as a Streamlit-based interactive system and evaluated using controlled synthetic learners for academic-safe reinforcement learning experimentation.
 
----
 
-[![YouTube Demo](https://img.shields.io/badge/Watch-Demo%20Video-red?logo=youtube)](https://youtu.be/Yd0xMocB-V0)
-[![Live App](https://img.shields.io/badge/Try%20it%20Now-Study%20Buddy-success?logo=streamlit)](https://sgpai-study-buddy.streamlit.app/)
-[![HelpDoc](https://img.shields.io/badge/User%20Help-How%20to%20Use-blue?logo=google-drive)](https://drive.google.com/file/d/14NEdW6L4WC_hiqlhNBEElzJnfN60EZDa/view?usp=sharing)
+# **Key Features**
 
----
+1)Personalized Learning Interface
+-Adaptive summaries (short / medium / detailed)
+-Dynamic quiz difficulty adjustment
+-Learner level modeling (Beginner → Intermediate → Advanced)
 
-## 🧠 **Project Overview**
+2)Learner Modeling
+-Interaction frequency
+-Stress indicators
+-Performance proxy scores
 
-Students often struggle to grasp difficult topics or summarize lengthy notes.  
-**Study Buddy** is an AI-powered web app that acts as a **personal academic assistant**, capable of:
+3)Reinforcement Learning
+-Phase-5: Rule-based + PPO inference (no training)
+-Phase-6: Offline PPO training using synthetic learners
+-Safe deployment without online exploration
 
-- 🧩 Explaining complex concepts in simple terms  
-- 📄 Summarizing notes or uploaded PDFs  
-- ❓ Generating quizzes, solving exam questions, and evaluating answers
-
-Combines **Streamlit** for UI and **Gemini 2.5 Flash API** for fast, intelligent AI responses — all in a clean chat-based interface.
-
-![Study Buddy Mobile Demo](https://github.com/user-attachments/assets/593f0b16-ebc5-4e93-b1f2-e2878c0c28a9)
-
----
-
-## ⚙️ **System Design**
-
-### 🏗️ **Architecture**
-A lightweight **Streamlit frontend** interacts with **Google Gemini 2.5 Flash** backend via secure API calls.  
-All secrets managed safely via `.env` and `st.secrets`.
-
-### 🧩 **Core Features**
-
-| Mode        | Function                                                           | Example                       |
-|-------------|--------------------------------------------------------------------|-------------------------------|
-| 🧠 **Explainer**      | Simplifies academic concepts                                   | “Explain Deadlock in OS”      |
-| 📄 **Summarizer**     | Condenses notes or PDFs                                       | Upload 20-page PDF → summary  |
-| 🧩 **Quizzer**        | Quiz generator, solver, evaluator (multi-mode workflow)       | MCQs, solve/evaluate Q&As     |
+4)Academic Evaluation Framework
+-Baseline vs PPO comparison
+-Synthetic learner simulations
+-Statistical significance testing
+-Reward, stress, confidence, and composite metrics
 
 Other Features:
-- 📂 PDF upload (PyPDF2 extraction)
-- 💬 Real-time chat interface
-- 🔄 New chat/reset option
-- ☁️ Deployed on Streamlit Cloud
+- PDF upload (PyPDF2 extraction)
+- Real-time chat interface
+- Deployed on Streamlit Cloud
 
----
 
-## 🧙‍♂️ **Quizzer Mode — Three Powerful Sub-modes**
-
-1. **📝 Generate Questions**  
-   Enter a topic/chapter/passage. Get a variety of questions (MCQ, T/F, fill-in, descriptive) — answers listed together as an answer key for self-testing.
-2. **📖 Solve Questions**  
-   Paste your exam questions (optionally add word limits or marks). Get concise, exam-ready answers formatted per input.
-3. **✅ Evaluate Answers**  
-   Submit questions and your answers (with '---' separator, or sequential prompts). Get detailed feedback, correction, and scoring.
-
----
-
-## 🧱 **Project Structure**
+## **Project Structure**
 
 ```
-StudyBuddy/
-├── main.py
-├── requirements.txt
-├── assets/
-│ └── PROBLEM STATEMENTS.pdf
-├── components/
-│ ├── chat_ui.py
-│ ├── pdf_handler.py
-│ └── sidebar.py
-├── core/
-│ ├── ai_utils.py
-│ ├── explainer.py
-│ ├── pdf_handler.py
-│ ├── quizzer.py
-│ └── summarizer.py
-└── utils/
-└── gemini_helper.py
+AI_StudyBuddy/
+│
+├── main.py                     # Streamlit entry point
+│
+├── rl/                          # Reinforcement Learning Core
+│   ├── controller.py            # RL orchestration logic
+│   ├── ppo_agent.py             # PPO inference agent
+│   ├── ppo_model.py             # PPO actor-critic model
+│   ├── ppo_trainer.py           # Offline PPO trainer
+│   ├── ppo_dataset.py           # Dataset loader (synthetic logs)
+│   ├── ppo_config.py            # PPO hyperparameters
+│   ├── encoder.py               # State encoding
+│   ├── reward_engine.py         # Reward formulation
+│
+├── simulation/                  # Synthetic Learner Environment
+│   ├── synthetic_learner.py
+│   ├── session_simulator.py
+│   └── generate_rl_data.py
+│
+├── evaluation/                  # Experimental Evaluation
+│   ├── compute_metrics.py
+│   ├── statistical_test.py
+│   ├── plot_rewards.py
+│   ├── plot_stress.py
+│   ├── plot_confidence.py
+│   └── logs/
+│
+├── trained_ppo.pt               # Trained PPO model (Phase-6)
+│
+├── .env.example                 # Environment variable template
+├── .gitignore
+└── README.md
+
 ```
 
----
+## **API Configuration**
 
-## 🪜 **Workflow**
-![StudyBuddy Workflow](https://github.com/user-attachments/assets/2cdac27e-2ae1-4dcf-b339-3a63efcebbb3)
-![StudyBuddy System Architecture](https://github.com/user-attachments/assets/ae8f9a61-c84b-4ebf-9081-f139b98cf441)
-©️🖼️ Diagram Credits: [https://gitdiagram.com/](https://gitdiagram.com/)
+This project uses environment variables for all API keys.
+Create a .env file in the project root:
+```
+GEMINI_API_KEY=your_gemini_key_here
+```
+The .env file is intentionally excluded from version control.
 
----
+## **Getting Started**
 
-## 📚 In-Repo User Guide (Quick Start)
+### Create virtual environment
+```
+python -m venv .venv
+.venv\Scripts\activate
+```
+### Install dependencies
+```
+pip install -r requirements.txt
+```
+### Launch StudyBuddy
+```
+streamlit run main.py
+```
 
-You can keep the PDF as the detailed reference and mirror a concise, in-README guide here.
+## **Experimental Phases**
 
-### 1️⃣ Getting Started
+###Phase-5: Baseline vs RL (Inference-Only)
+-Rule-based adaptation
+-PPO used only for action selection
+-No training or policy updates
+-Logs collected from real and synthetic sessions
 
-- Open the deployed app: `https://sgpai-study-buddy.streamlit.app/`
-- Select a mode from the sidebar: **Explainer**, **Summarizer**, or **Quizzer**
-- Provide input (topic, notes, PDF, or questions) in the main chat area
+###Phase-6: Offline PPO Training
+-Synthetic learners generate trajectories
+-PPO trained offline
+-No online exploration (academic-safe)
+-Trained model reused for inference
 
-### 2️⃣ Mode Usage
+## **Evaluation Metrics**
 
-- **Explainer**:  
-  Type your concept or question (e.g., “Explain paging in OS for exams”).  
-  Study Buddy returns a simple, exam-oriented explanation.
+| Metric           | Description                      |
+| ---------------- | -------------------------------- |
+| Reward Curve     | Learning effectiveness over time |
+| Stress Curve     | Learner cognitive stability      |
+| Confidence Curve | Policy consistency               |
+| Composite Score  | Weighted performance metric      |
+| Statistical Test | Welch’s t-test (Baseline vs PPO) |
 
-- **Summarizer**:  
-  Upload a PDF or paste notes.  
-  Choose the summary style (concise / detailed / bullet points) if enabled and generate a summary.
+## **Running Evaluations**
 
-- **Quizzer**:  
-  - Use “Generate Questions” for practice questions with an answer key.  
-  - Use “Solve Questions” to get answers to your questions.  
-  - Use “Evaluate Answers” to paste both question and your answer to receive feedback and scoring.
+###Phase-5 vs Phase-6 Metrics
+```
+python -m evaluation.compute_metrics
+python -m evaluation.statistical_test
+```
 
-### 3️⃣ Tips for Best Results
+###Generate Plots
+```
+python -m evaluation.plot_rewards
+python -m evaluation.plot_stress
+python -m evaluation.plot_confidence
+```
 
-- Mention exam context (e.g., “for B.Tech 3rd sem OS viva”) for sharper responses.  
-- Use follow-up prompts in the same chat to refine or extend answers.  
-- Reset the chat using the “New Chat” / reset option before switching topics heavily.
+###Plots are saved to:
+```
+evaluation/figures/
+```
 
-For full details, screenshots, and troubleshooting, refer to the PDF: [![HelpDoc](https://img.shields.io/badge/User%20Help-How%20to%20Use-blue?logo=google-drive)](https://drive.google.com/file/d/14NEdW6L4WC_hiqlhNBEElzJnfN60EZDa/view?usp=sharing)
+## **Why Synthetic Learners?**
+-Ethical & academic-safe RL experimentation
+-Large-scale training data generation
+-No real learner risk
+-Controlled stress and learning trajectories
 
----
+## **Research Contribution**
+This project demonstrates:
+-Safe application of PPO in education
+-Offline RL for adaptive learning systems
+-Transparent evaluation without online policy drift
+-Practical hybridization of rule-based + RL systems
 
-## 💡 **Tech Stack**
-
-| Category            | Technologies                             |
-|---------------------|------------------------------------------|
-| **Frontend**        | Streamlit                                |
-| **Backend / AI**    | Google Gemini 2.5 Flash API              |
-| **Language**        | Python                                   |
-| **Libraries**       | PyPDF2, google-generativeai, streamlit, dotenv |
-| **Deployment**      | Streamlit Community Cloud                |
-| **Security**        | `.env` + `st.secrets` key handling       |
-
----
-
-## 🧾 **Results**
-
-- 🎯 Simple, modern, and interactive chat-based UI  
-- 📑 Smart summarization, quiz generation, and answer evaluation  
-- ⚡ Fast, context-aware AI with Gemini 2.5 Flash  
-- 🧩 Smooth multi-mode workflow for study and revision
-
----
-
-## 🚀 **Future Scope**
-
-- 🗣️ Speech-to-text / text-to-speech interaction  
-- 🌐 Multi-language explanations  
-- 🧠 Flashcard & spaced-repetition support  
-- 👤 Memory-based user personalization  
-- ☁️ Drive/Notion integration for notes & sessions  
-
----
-
-> 🧩 *“Integrating AI with Education — Making Learning Simpler, Smarter, and Accessible for All.”*
-
----
-
-## 📜 Usage & Attribution
-
-- You are welcome to **fork** this repository to learn from it or build your own version of Study Buddy.  
-- If you deploy this project publicly or create a derivative version:
-  - Keep the existing license file.  
-  - Credit **“Study Buddy by Ammaar Ahmad Khan (GPA95)”**.  
-  - Include a link back to the original repo:
-    - https://github.com/GPA95/AI_StudyBuddy
-
-For contributions, please see [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines on forking, branching, and opening pull requests.
 
 ---
-
-## 👨‍💻 Author
-
-**Ammaar Ahmad Khan**  
-- GitHub: [@GPA95](https://github.com/GPA95)
-
-🌟 If you find this repository useful, please give it a star! 🌟
 
 ---
